@@ -123,7 +123,6 @@ export async function backfillCheckIn(req: AuthenticatedRequest, res: Response):
     const habitCreationLocalDate = getLocalDateString(habit.createdAt, user.timezone);
 
     // A check-in cannot be added for a future date or before the habit was created
-
     if (isFutureLocalDate(targetLocalDate, user.timezone)) {
       res.status(400).json({
         success: false,

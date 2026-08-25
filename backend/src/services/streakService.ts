@@ -43,7 +43,7 @@ export function calculateStreaks(
         let checkDate = yesterday;
         while (dateSet.has(checkDate)) {
             currentStreak++;
-            checkDate = shiftLocalDate(checkDate, -1); // Step back 1 day
+            checkDate = shiftLocalDate(checkDate, -1); 
         }
     } else {
         currentStreak = 0;
@@ -68,7 +68,6 @@ export function calculateStreaks(
             }
         }
 
-        // Update the longest streak
         if (runningStreak > longestStreak) {
             longestStreak = runningStreak;
         }

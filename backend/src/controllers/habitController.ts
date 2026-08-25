@@ -85,7 +85,7 @@ export async function getHabits(req: AuthenticatedRequest, res: Response): Promi
         longestStreak: streakInfo.longestStreak,
         isCompletedToday: streakInfo.isCompletedToday,
         totalCheckIns: habit.checkIns.length,
-        recentCheckIns: habit.checkIns.slice(0, 14),  // Only return the last 14 check-ins for the habit list
+        recentCheckIns: habit.checkIns.slice(0, 14), // Only return the last 14 check-ins for the habit list
       };
     });
 
