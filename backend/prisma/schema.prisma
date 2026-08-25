@@ -1,0 +1,44 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  timezone  String   @default("Asia/Kolkata") // User's timezone
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  habits    Habit[]
+}
+
+model Habit {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  checkIns    CheckIn[]
+
+  @@index([userId])
+}
+
+model CheckIn {
+  id        String   @id @default(uuid())
+  habitId   String
+  habit     Habit    @relation(fields: [habitId], references: [id], onDelete: Cascade)
+  localDate String   // Stored as YYYY-MM-DD based on the user's timezone
+  createdAt DateTime @default(now()) 
+  note      String?
+
+  @@unique([habitId, localDate]) // Prevents duplicate check-ins for the same habit on the same day
+  @@index([habitId])
+}
